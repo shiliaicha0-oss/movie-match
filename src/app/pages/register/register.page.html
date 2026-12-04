@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-input label="Nom" labelPlacement="floating" fill="outline" [(ngModel)]="nom"></ion-input>
+  <br />
+  <ion-input label="Prénom" labelPlacement="floating" fill="outline" [(ngModel)]="prenom"></ion-input>
+  <br />
+  <ion-input label="Âge" labelPlacement="floating" fill="outline" type="number" [(ngModel)]="age"></ion-input>
+  <br />
+  <ion-input label="Email" labelPlacement="floating" fill="outline" type="email" [(ngModel)]="email"></ion-input>
+  <br />
+  <ion-input label="Mot de passe" labelPlacement="floating" fill="outline" type="password" [(ngModel)]="password"></ion-input>
+  <br />
+
+  @if (photo) {
+<img [src]="photo" alt="Profil" width="120" style="border-radius: 50%; display: block; margin: 0 auto" />  }
+  <ion-button expand="block" fill="outline" (click)="prendrePhoto()">Prendre une photo</ion-button>
+  <ion-button expand="block" (click)="inscrire()">S'inscrire</ion-button>
+
+  @if (erreur) {
+    <p style="color: red">{{ erreur }}</p>
+  }
+</ion-content>
