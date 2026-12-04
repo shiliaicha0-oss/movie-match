@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Connexion</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-input label="Email" labelPlacement="floating" fill="outline" type="email" [(ngModel)]="email"></ion-input>
+  <br />
+  <ion-input label="Mot de passe" labelPlacement="floating" fill="outline" type="password" [(ngModel)]="password"></ion-input>
+  <br />
+  <ion-button expand="block" (click)="connecter()">Se connecter</ion-button>
+  <ion-button expand="block" fill="clear" routerLink="/register">Créer un compte</ion-button>
+
+  @if (erreur) {
+    <p style="color: red">{{ erreur }}</p>
+  }
+</ion-content>
