@@ -4,8 +4,8 @@ import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private auth = inject(Auth);
-  private fs = inject(Firestore);
+  private readonly auth = inject(Auth);
+  private readonly fs = inject(Firestore);
 
   async register(d: { nom: string; prenom: string; age: number; email: string; password: string; photo: string }): Promise<void> {
     const cred = await createUserWithEmailAndPassword(this.auth, d.email, d.password);
