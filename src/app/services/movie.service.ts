@@ -6,8 +6,8 @@ import type { Movie } from '../models/movie.model';
 
 @Injectable({ providedIn: 'root' })
 export class MovieService {
-  private auth = inject(Auth);
-  private fs = inject(Firestore);
+  private readonly auth = inject(Auth);
+  private readonly fs = inject(Firestore);
 
   private async uid(): Promise<string> {
     await this.auth.authStateReady();

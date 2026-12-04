@@ -16,7 +16,7 @@ export interface MovieSummary {
 
 @Injectable({ providedIn: 'root' })
 export class TmdbService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   async popular(page = 1): Promise<MovieSummary[]> {
     const url = `${BASE}/movie/popular?api_key=${secrets.tmdbKey}&language=fr-FR&page=${page}`;
