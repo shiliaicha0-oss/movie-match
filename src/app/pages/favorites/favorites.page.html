@@ -1,13 +1,28 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>favorites</ion-title>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">Retour</ion-button>
+    </ion-buttons>
+    <ion-title>Mes favoris</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">favorites</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (films().length === 0) {
+    <p class="ion-padding">Aucun favori pour l'instant. Clique sur ♡ dans la liste des films.</p>
+  }
+  <ion-list>
+    @for (f of films(); track f.id) {
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img [src]="f.poster" [alt]="f.title" />
+        </ion-thumbnail>
+        <ion-label>
+          {{ f.title }} ({{ f.year }})
+          <p>{{ f.genres.join(', ') }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" (click)="retirer(f.id)">Retirer</ion-button>
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>
