@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">Retour</ion-button>
+    </ion-buttons>
+    <ion-title>Mes matchs</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (erreur()) {
+    <p class="ion-padding" style="color: red">{{ erreur() }}</p>
+  }
+  @if (!chargement() && matchs().length === 0 && !erreur()) {
+    <p class="ion-padding">Aucun utilisateur avec au moins {{ seuil }} % de correspondance.</p>
+  }
+  <ion-list>
+    @for (m of matchs(); track m.uid) {
+      <ion-item>
+        <ion-avatar slot="start">
+          <img [src]="m.photo" [alt]="m.prenom" />
+        </ion-avatar>
+        <ion-label>{{ m.prenom }} {{ m.nom }}</ion-label>
+        <ion-label slot="end">{{ m.score }} %</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
