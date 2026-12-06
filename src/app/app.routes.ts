@@ -1,5 +1,7 @@
 import type { Routes } from '@angular/router';
 
+import { adminGuard } from './guards/admin.guard';
+
 export const routes: Routes = [
   {
     path: 'home',
@@ -28,6 +30,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
+    canActivate: [adminGuard],
     loadComponent: () => import('./pages/admin/admin.page').then((m) => m.AdminPage),
   },
 ];
