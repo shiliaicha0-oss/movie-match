@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import type { OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonButtons, IonContent, IonHeader, IonItem, IonLabel, IonList, IonThumbnail, IonTitle, IonToolbar } from '@ionic/angular';
 
 import { AuthService } from '../services/auth.service';
@@ -11,7 +11,7 @@ import type { MovieSummary } from '../services/tmdb.service';
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
-  imports: [IonButton, IonButtons, IonContent, IonHeader, IonItem, IonLabel, IonList, IonThumbnail, IonTitle, IonToolbar],
+  imports: [RouterLink, IonButton, IonButtons, IonContent, IonHeader, IonItem, IonLabel, IonList, IonThumbnail, IonTitle, IonToolbar],
 })
 export class HomePage implements OnInit {
   private readonly tmdb = inject(TmdbService);
