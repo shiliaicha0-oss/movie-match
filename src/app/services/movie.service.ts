@@ -24,6 +24,12 @@ export class MovieService {
     return (snap.data()?.['favorites'] as number[] | undefined) ?? [];
   }
 
+  async getFavoriteMovies(): Promise<Movie[]> {
+    const ids = await this.getFavoriteIds();
+    const snaps = await Promise.all(ids.map((id) => getDoc(doc(this.fs, 'movies', String(id)))));
+    return snaps.filter((s) => s.exists()).map((s) => s.data() as Movie);
+  }
+
   async addFavorite(movie: Movie): Promise<void> {
     const uid = await this.uid();
     await setDoc(doc(this.fs, 'movies', String(movie.id)), movie);
