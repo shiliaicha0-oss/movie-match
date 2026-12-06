@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Administration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Utilisateurs</h2>
+  <ion-list>
+    @for (u of users(); track u.uid) {
+      <ion-item>
+        <ion-label>
+          {{ u.prenom }} {{ u.nom }}
+          <p>{{ u.email }} ({{ u.role }}) : {{ u.active ? 'actif' : 'désactivé' }}</p>
+        </ion-label>
+        <ion-button slot="end" fill="outline" (click)="basculer(u)">
+          {{ u.active ? 'Désactiver' : 'Réactiver' }}
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+
+  <h2>Ajouter un film</h2>
+  <ion-input label="Titre du film" labelPlacement="floating" fill="outline" [(ngModel)]="query"></ion-input>
+  <ion-button expand="block" (click)="chercher()">Rechercher</ion-button>
+
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+
+  <ion-list>
+    @for (m of resultats(); track m.id) {
+      <ion-item>
+        <ion-label>{{ m.title }}</ion-label>
+        <ion-button slot="end" fill="clear" (click)="ajouter(m.id)">Ajouter</ion-button>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
