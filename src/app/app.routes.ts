@@ -26,4 +26,8 @@ export const routes: Routes = [
     path: 'matches',
     loadComponent: () => import('./pages/matches/matches.page').then((m) => m.MatchesPage),
   },
+  {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin/admin.page').then((m) => m.AdminPage),
+  },
 ];
