@@ -24,8 +24,8 @@ interface UserDoc {
 
 @Injectable({ providedIn: 'root' })
 export class MatchingService {
-  private auth = inject(Auth);
-  private fs = inject(Firestore);
+  private readonly auth = inject(Auth);
+  private readonly fs = inject(Firestore);
 
   async trouverMatchs(): Promise<MatchResult[]> {
     await this.auth.authStateReady();
